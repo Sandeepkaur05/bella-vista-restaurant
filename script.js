@@ -33,18 +33,13 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
 
 // Active Navigation Link
 
-const navLinks = document.querySelectorAll(".nav-links a");
+const navItems = document.querySelectorAll(".nav-links a");
 
-navLinks.forEach(link => {
-
-    link.addEventListener("click", function(){
-
-        navLinks.forEach(item => item.classList.remove("active"));
-
+navItems.forEach(link => {
+    link.addEventListener("click", function () {
+        navItems.forEach(item => item.classList.remove("active"));
         this.classList.add("active");
-
     });
-
 });
 
 
@@ -92,5 +87,36 @@ window.addEventListener("DOMContentLoaded", function () {
         });
 
     });
+
+});
+
+const menuToggle=document.querySelector(".menu-toggle");
+const navMenu=document.querySelector(".nav-links");
+const overlay=document.querySelector(".overlay");
+const icon=document.querySelector(".menu-toggle i");
+
+menuToggle.addEventListener("click",()=>{
+
+navMenu.classList.toggle("mobile-menu");
+overlay.classList.toggle("show");
+
+if(navMenu.classList.contains("mobile-menu")){
+
+icon.classList.replace("fa-bars","fa-xmark");
+
+}else{
+
+icon.classList.replace("fa-xmark","fa-bars");
+
+}
+
+});
+
+overlay.addEventListener("click",()=>{
+
+navMenu.classList.remove("mobile-menu");
+overlay.classList.remove("show");
+
+icon.classList.replace("fa-xmark","fa-bars");
 
 });
